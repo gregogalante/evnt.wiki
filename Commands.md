@@ -54,6 +54,26 @@ class CreateOrderCommand < Evnt::Command
 end
 ```
 
+You can also add specific validations functions to the validates options. Each functions should return a true value if the validation is valid and false if the validation is not valid. It must run the err() function manually. An example of specific validation function should be:
+
+```ruby
+class CreateOrderCommand < Evnt::Command
+
+    validates :product_uuid, type: :string, presence: true, blank: false, do: :validates_project_uuid
+
+    def validates_project_uuid
+     if params[:product_uuid].blank?
+      err('Project not valid', code: :project_uuid)
+      return false
+     end
+     
+     true
+    end
+
+    # ...
+end
+```
+
 ## Logic validation
 
 The logic validation step is used to check if the command can be executed with respect to the system logics.
