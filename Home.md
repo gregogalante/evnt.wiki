@@ -1,5 +1,4 @@
 [![Gem Version](https://badge.fury.io/rb/evnt.svg)](https://badge.fury.io/rb/evnt)
-[![Inline docs](http://inch-ci.org/github/gregogalante/evnt.svg?branch=master)](http://inch-ci.org/github/gregogalante/evnt)
 
 CQRS and Event Driven Development architecture for Ruby projects.
 
